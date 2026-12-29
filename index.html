@@ -107,7 +107,7 @@
     margin: 0;
     padding: 10px 10px 4px;
     min-height: 300px;
-    max-height: 520px;
+    max-height: 640px;
     overflow-y: auto;
     white-space: pre;
     font-family: inherit;
@@ -343,7 +343,7 @@
       var icon = art[t] || "";
       html += tempLines[t] + '   <span class="c-white">' + esc(icon) + "</span>\n";
     }
-    html += ' <span class="c-white">C</span>  <span class="c-grey">' + esc(code(cur.weather_code)) +
+    html += ' <span class="c-white">' + num(cur.temperature_2m, 0) + '°C</span>  <span class="c-grey">' + esc(code(cur.weather_code)) +
             " · feels " + num(cur.apparent_temperature, 0) + "°</span>\n";
     html += "\n";
 
