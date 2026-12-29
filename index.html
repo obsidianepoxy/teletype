@@ -9,233 +9,197 @@
   @font-face {
     font-family: "IBM VGA 8x16";
     src: url("assets/vga.woff") format("woff");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+    font-weight: normal; font-style: normal; font-display: swap;
   }
 
+  * { box-sizing: border-box; }
   html, body { min-height: 100%; }
   body {
     margin: 0;
-    padding: 22px 14px 40px;
-    font-family: "Times New Roman", Times, serif;
-    color: #2b2823;
-    background: #24394d url("assets/wallpaper.jpg") center center / cover no-repeat fixed;
+    padding: 0 0 34px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    color: #f2f5fa;
+    background: #0d1320 url("assets/bg-day.jpg") center center / cover no-repeat fixed;
+    transition: background-image 0.5s ease;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: rgba(5, 9, 18, 0.46);
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .page {
-    max-width: 860px;
-    margin: 0 auto;
-    background: rgba(255, 253, 245, 0.93);
-    border: 1px solid #d6cbb4;
-    border-radius: 10px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-    padding: 22px 26px 18px;
+  /* ---------- the scrolling strip ---------- */
+  .ticker {
+    position: relative; z-index: 1;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: "IBM VGA 8x16", "Courier New", monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #ffe66d;
+    padding: 6px 0;
+    white-space: nowrap;
+  }
+  .ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: slide 26s linear infinite;
+  }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+  /* ---------- the glass panel ---------- */
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 26px auto 0; padding: 0 16px; }
+  .glass {
+    background: rgba(12, 17, 28, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    padding: 24px 28px 20px;
   }
 
-  header { text-align: center; border-bottom: 1px solid #d6cbb4; padding-bottom: 12px; }
-  h1 {
-    font-size: clamp(1.7rem, 5vw, 2.5rem);
-    margin: 0 0 4px;
-    letter-spacing: -0.01em;
-    text-shadow: 0 1px 0 #fff;
+  header { text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.16); padding-bottom: 12px; }
+  .pix {
+    font-family: "IBM VGA 8x16", "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: #7fe3ff;
   }
-  .tag { margin: 0 0 10px; font-style: italic; color: #6b6353; font-size: 0.95rem; }
-  nav { font-size: 1rem; }
-  nav a { color: #1a4f8b; text-decoration: none; margin: 0 4px; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; margin-right: 6px; animation: pulse 1.1s steps(1) infinite; vertical-align: 1px; }
+  @keyframes pulse { 50% { opacity: 0.15; } }
+  h1 { margin: 6px 0 2px; font-size: clamp(1.6rem, 4.6vw, 2.3rem); font-weight: normal; letter-spacing: 0.01em; }
+  .tag { margin: 0; font-style: italic; color: #b9c4d6; font-size: 0.95rem; }
+  nav { margin-top: 8px; font-size: 0.95rem; }
+  nav a { color: #9fd4ff; text-decoration: none; margin: 0 6px; }
   nav a:hover { text-decoration: underline; }
 
-  .cols { display: flex; gap: 22px; align-items: flex-start; margin-top: 16px; }
-  main { flex: 1 1 auto; min-width: 0; }
-  aside {
-    flex: 0 0 168px;
-    font-size: 0.86rem;
-    line-height: 1.5;
-    color: #4a4436;
-    border-left: 1px solid #d6cbb4;
-    padding-left: 16px;
+  form { display: flex; gap: 8px; margin: 16px 0 6px; }
+  input {
+    flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 14px;
+    font-family: Georgia, serif; font-size: 1rem;
+    color: #f2f5fa; background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;
+    outline: none;
   }
-  aside p { margin: 0 0 10px; }
-  aside .k { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a7f6a; }
-  .counter {
-    display: inline-block;
-    background: #101010;
-    color: #55ff55;
-    font-family: "IBM VGA 8x16", "Courier New", monospace;
-    font-size: 15px;
-    letter-spacing: 2px;
-    padding: 3px 6px;
-    border-radius: 3px;
+  input::placeholder { color: #8f9bb0; }
+  input:focus { border-color: #7fe3ff; box-shadow: 0 0 0 3px rgba(127, 227, 255, 0.18); }
+  button {
+    height: 44px; padding: 0 20px; cursor: pointer;
+    font-family: Georgia, serif; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #10202f;
+    background: linear-gradient(#ffffff, #cfdcec);
+    border: 1px solid #ffffff; border-radius: 10px;
+    box-shadow: 0 2px 0 #8fa6bd, 0 6px 14px rgba(0, 0, 0, 0.35);
   }
+  button:active { transform: translateY(2px); box-shadow: 0 0 0 #8fa6bd; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #7fe3ff; outline-offset: 2px; }
 
-  .vga {
-    position: relative;
-    background: #000000;
-    color: #aaaaaa;
-    font-family: "IBM VGA 8x16", "Courier New", Courier, monospace;
-    font-size: 16px;
-    line-height: 16px;
-    border-radius: 6px;
-    border: 1px solid #1d1d1d;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 60px rgba(0, 0, 0, 0.9);
-    overflow: hidden;
-    -webkit-font-smoothing: none;
-    font-smooth: never;
-  }
-  .vga::after {
-    content: "";
-    position: absolute; inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 3px);
-  }
-  .vga-bar, .vga-status {
-    background: #0000aa;
-    color: #ffff55;
-    font-family: inherit;
-    font-size: 15px;
-    line-height: 18px;
-    padding: 4px 10px;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .vga-bar span { color: #55ffff; }
-  .vga-status { background: #000000; color: #55ffff; border-top: 1px solid #1a1a1a; }
-  #screen {
-    margin: 0;
-    padding: 10px 10px 4px;
-    min-height: 300px;
-    max-height: 640px;
-    overflow-y: auto;
-    white-space: pre;
-    font-family: inherit;
-    font-size: inherit;
-    line-height: inherit;
-    color: #aaaaaa;
-  }
-  .vga-line { display: flex; align-items: baseline; padding: 0 10px 8px; margin: 0; }
-  .vga-line label { color: #ffff55; white-space: pre; }
-  #city {
-    flex: 1; min-width: 0;
-    background: transparent; border: 0; outline: 0;
-    color: #ffffff; caret-color: #ffffff;
-    font-family: inherit; font-size: inherit; line-height: inherit;
-    padding: 0 0 0 6px;
-  }
-  #city::placeholder { color: #555555; }
+  .note { font-size: 0.82rem; color: #a9b5c7; margin: 0 0 10px; }
 
-  .c-white { color: #ffffff; }
-  .c-grey { color: #aaaaaa; }
-  .c-dim { color: #555555; }
-  .c-yellow { color: #ffff55; }
-  .c-cyan { color: #55ffff; }
-  .c-green { color: #55ff55; }
-  .c-red { color: #ff5555; }
-  .c-mag { color: #ff55ff; }
-  .c-blue { color: #5555ff; }
-  .c-brown { color: #aa5500; }
-  .c-teal { color: #00aaaa; }
+  /* ---------- the reading ---------- */
+  #out { min-height: 220px; }
+  .place { font-size: 0.95rem; color: #cfd8e6; margin: 14px 0 2px; }
+  .place b { color: #fff; font-weight: normal; }
+  .now { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .temp { font-size: clamp(3.4rem, 11vw, 5.6rem); line-height: 1; font-weight: normal; }
+  .cond { font-size: 1.15rem; color: #dfe7f2; }
+  .cond small { display: block; font-size: 0.82rem; color: #9fb0c6; }
+  .facts { display: flex; gap: 22px; flex-wrap: wrap; margin: 10px 0 4px; font-size: 0.9rem; color: #c8d3e2; }
+  .facts b { font-weight: normal; color: #fff; }
 
-  .note { font-size: 0.86rem; color: #6b6353; margin: 12px 0 0; }
+  h2 { font-size: 0.78rem; font-weight: normal; letter-spacing: 0.16em; text-transform: uppercase; color: #8fa2ba; margin: 20px 0 8px; }
 
-  .badges {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid #d6cbb4;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    justify-content: center;
-  }
-  .badges a { line-height: 0; }
-  .badges img { width: 88px; height: 31px; border: 1px solid #b9ad93; border-radius: 2px; image-rendering: pixelated; }
+  .hours { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  .hours div { text-align: center; padding: 6px 0; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .hours .h { font-size: 0.68rem; color: #93a5bc; }
+  .hours .t { font-size: 0.95rem; }
+  .hours .r { font-size: 0.62rem; color: #7fc4ff; }
 
-  footer {
-    margin-top: 14px;
-    text-align: center;
-    font-size: 0.82rem;
-    color: #7a7059;
-  }
-  footer a { color: #1a4f8b; }
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .days div { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); }
+  .days .d { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #93a5bc; }
+  .days .hi { font-size: 1.4rem; }
+  .days .lo { font-size: 0.85rem; color: #9fb0c6; }
+  .days .sky { font-size: 0.78rem; color: #c8d3e2; }
+
+  .stamp { margin-top: 14px; display: inline-block; border: 2px solid #ff5c5c; color: #ff7b7b; padding: 2px 10px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; border-radius: 4px; }
+  .err { color: #ff9a9a; }
+
+  /* ---------- the buttons ---------- */
+  .buttons { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 18px; }
+  .buttons a { line-height: 0; }
+  .buttons img { width: 88px; height: 31px; border-radius: 2px; image-rendering: pixelated; border: 1px solid rgba(255,255,255,0.25); }
+
+  .counter { font-family: "IBM VGA 8x16", "Courier New", monospace; background: #000; color: #55ff55; padding: 3px 7px; border-radius: 3px; font-size: 14px; letter-spacing: 2px; }
+  footer { margin-top: 16px; text-align: center; font-size: 0.78rem; color: #aab6c8; line-height: 1.7; }
+  footer a { color: #9fd4ff; }
 
   @media (max-width: 720px) {
-    .cols { flex-direction: column; }
-    aside { flex: 1 1 auto; border-left: 0; border-top: 1px solid #d6cbb4; padding: 12px 0 0; width: 100%; }
-    .vga { font-size: 11px; line-height: 12px; }
-    .vga-bar, .vga-status { font-size: 10px; line-height: 13px; }
-    #screen { min-height: 240px; overflow-x: auto; }
-    .page { padding: 16px 14px 14px; }
+    .glass { padding: 18px 16px 16px; }
+    .hours { grid-template-columns: repeat(6, 1fr); }
+    .days { grid-template-columns: 1fr; }
+    .temp { font-size: 3.6rem; }
   }
 </style>
 </head>
 <body>
-<div class="page">
 
-  <header>
-    <h1>obsidianepoxy's weather station</h1>
-    <p class="tag">a wire bulletin, printed on a screen that is older than the forecast</p>
-    <nav>
-      <a href="https://obsidianepoxy.github.io/">✩ home</a>
-      <a href="https://obsidianepoxy.github.io/dig/">✩ dns</a>
-      <a href="https://github.com/obsidianepoxy/teletype">✩ source</a>
-    </nav>
-  </header>
+<div class="ticker"><span>★ LIVE FROM OPEN-METEO ★ no key, no account, no ads ★ type a city and press enter ★ the wallpaper changes with the sky ★ night, day, rain, whatever it is out there ★</span></div>
 
-  <div class="cols">
-    <main>
-      <div class="vga">
-        <div class="vga-bar">TELETYPE — MET BULLETIN SERVICE <span>open-meteo [ok]</span></div>
-        <pre id="screen" aria-live="polite"></pre>
-        <form class="vga-line" id="form" autocomplete="off">
-          <label for="city">CITY&gt;</label>
-          <input id="city" name="city" type="text" spellcheck="false" placeholder="kolkata">
-        </form>
-        <div class="vga-status"><span id="status">-- NORMAL --</span><span id="right"></span></div>
-      </div>
-      <p class="note">type a city and press enter. the last one you looked up is remembered.</p>
-    </main>
+<div class="wrap">
+  <div class="glass">
 
-    <aside>
-      <p><span class="k">you are visitor</span><span class="counter" id="counter">000042</span></p>
-      <p><span class="k">last updated</span>29 dec 2026</p>
-      <p><span class="k">best viewed at</span>1024 × 768</p>
-      <p><span class="k">made with</span>notepad, mostly</p>
-      <p><span class="k">webring</span>
-        <a href="https://obsidianepoxy.github.io/dig/">← dns</a> ·
-        <a href="https://obsidianepoxy.github.io/">home</a> →
-      </p>
-    </aside>
+    <header>
+      <p class="pix"><span class="live"></span>WEATHER STATION &middot; LIVE</p>
+      <h1>the weather station</h1>
+      <p class="tag">a wire bulletin, printed on a screen that is older than the forecast</p>
+      <nav>
+        <a href="https://obsidianepoxy.github.io/">✩ home</a>
+        <a href="https://obsidianepoxy.github.io/dig/">✩ dns</a>
+        <a href="https://github.com/obsidianepoxy/teletype">✩ source</a>
+      </nav>
+    </header>
+
+    <form id="form" autocomplete="off">
+      <label for="city" style="position:absolute;left:-9999px">City</label>
+      <input id="city" name="city" type="text" spellcheck="false" placeholder="type a city — kolkata, lisbon, osaka…">
+      <button type="submit">print</button>
+    </form>
+    <p class="note">the sky behind this panel is the sky where you last looked.</p>
+
+    <div id="out">
+      <p class="place">waiting for a city…</p>
+    </div>
+
+    <div class="buttons">
+      <a href="https://open-meteo.com/" title="open-meteo — the data"><img src="assets/badges/openmeteo.gif" alt="open-meteo" width="88" height="31"></a>
+      <a href="https://neocities.org/" title="neocities"><img src="assets/badges/neocities.gif" alt="neocities" width="88" height="31"></a>
+      <a href="https://commons.wikimedia.org/" title="wikimedia commons — the photographs"><img src="assets/badges/wikimedia.gif" alt="wikimedia" width="88" height="31"></a>
+      <a href="https://obsidianepoxy.github.io/dig/" title="the dns lookup"><img src="assets/badges/webring.gif" alt="webring" width="88" height="31"></a>
+      <a href="https://obsidianepoxy.github.io/" title="home"><img src="assets/badges/view1024.gif" alt="1024 x 768" width="88" height="31"></a>
+    </div>
+
+    <footer>
+      <span class="pix">you are visitor</span> <span class="counter" id="counter">000042</span>
+      <br>
+      © 1998–2026 obsidianepoxy &middot;
+      photos: <a href="https://commons.wikimedia.org/wiki/File:Sky_Clouds_Sea.jpg">Sky Clouds Sea</a> (CC0),
+      <a href="https://commons.wikimedia.org/wiki/File:Night_sky_with_moon_and_stars_over_cotton_field_in_Batesville,_Texas.jpg">Batesville night</a> (PD),
+      <a href="https://commons.wikimedia.org/wiki/File:Rain_drops_on_window_01_ies.jpg">Rain drops</a> (CC BY-SA 3.0),
+      <a href="https://commons.wikimedia.org/wiki/File:A_rainy_night_in_Cambridge,_the_21.55hrs_to_London_King%27s_Cross_awaits_passengers._-_panoramio.jpg">Cambridge rainy night</a> (CC BY 3.0)
+    </footer>
   </div>
-
-  <div class="badges">
-    <a href="https://github.com/transicle/88x31" title="viewed with C418"><img src="assets/badges/b1.gif" alt="viewed with C418" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="GeoCities Wall Street"><img src="assets/badges/b2.gif" alt="GeoCities Wall Street" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="Notes from Michael's Desk"><img src="assets/badges/b3.gif" alt="Notes from Michael's Desk" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="Pixel Perch"><img src="assets/badges/b4.gif" alt="Pixel Perch" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="Cheap Cope"><img src="assets/badges/b5.gif" alt="Cheap Cope" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="sodarain"><img src="assets/badges/b6.gif" alt="sodarain" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="Rice Place"><img src="assets/badges/b7.gif" alt="Rice Place" width="88" height="31"></a>
-    <a href="https://github.com/transicle/88x31" title="Coffee Star"><img src="assets/badges/b8.gif" alt="Coffee Star" width="88" height="31"></a>
-  </div>
-
-  <footer>
-    © 1998–2026 obsidianepoxy · buttons from <a href="https://github.com/transicle/88x31">transicle/88x31</a> ·
-    wallpaper: <a href="https://commons.wikimedia.org/wiki/File:Am_Wei%C3%9Fbrunnsee.JPG">Am Weißbrunnsee</a>, CC0 ·
-    font: IBM VGA 8x16 by VileR, CC BY-SA 4.0
-  </footer>
 </div>
 
 <script>
 (function () {
   "use strict";
 
-  var screen = document.getElementById("screen");
+  var out = document.getElementById("out");
   var form = document.getElementById("form");
   var cityInput = document.getElementById("city");
-  var status = document.getElementById("status");
-  var right = document.getElementById("right");
   var counter = document.getElementById("counter");
 
   var WMO = {
@@ -249,43 +213,6 @@
     95:"thunderstorm",96:"thunderstorm with hail",99:"thunderstorm with hail"
   };
 
-  var DIGITS = {
-    "0": ["████", "█  █", "█  █", "█  █", "████"],
-    "1": ["  ██", "  ██", "  ██", "  ██", "  ██"],
-    "2": ["████", "   █", "████", "█   ", "████"],
-    "3": ["████", "   █", "████", "   █", "████"],
-    "4": ["█  █", "█  █", "████", "   █", "   █"],
-    "5": ["████", "█   ", "████", "   █", "████"],
-    "6": ["████", "█   ", "████", "█  █", "████"],
-    "7": ["████", "   █", "   █", "   █", "   █"],
-    "8": ["████", "█  █", "████", "█  █", "████"],
-    "9": ["████", "█  █", "████", "   █", "████"],
-    "-": ["    ", "    ", "████", "    ", "    "],
-    " ": ["    ", "    ", "    ", "    ", "    "]
-  };
-
-  var ART = {
-    sun:  ["   \\  |  /   ", "  - (  o  ) - ", "   /  |  \\   "],
-    part: ["   \\  |  /   ", "  - (  o  ) - ", "   /  |  \\   "],
-    cloud:["    .-~~~-.    ", "  .(       ).  ", "   `~~~~~~~'   "],
-    rain: ["    .-~~~-.    ", "  .(       ).  ", "   `~~~'~~~'   ", "    '  '  '    "],
-    snow: ["    .-~~~-.    ", "  .(       ).  ", "   `~~~'~~~'   ", "   *  *  *     "],
-    storm:["    .-~~~-.    ", "  .(       ).  ", "   `~~~'~~~'   ", "      /\\       ", "     /  \\      "],
-    fog:  ["   =========   ", "   ---------   ", "   =========   "]
-  };
-
-  function artFor(code) {
-    if (code === 0 || code === 1) return ART.sun;
-    if (code === 2) return ART.part;
-    if (code === 3 || code === 45 || code === 48) return code === 3 ? ART.cloud : ART.fog;
-    if (code >= 71 && code <= 77) return ART.snow;
-    if (code === 85 || code === 86) return ART.snow;
-    if (code >= 95) return ART.storm;
-    if (code >= 51 && code <= 67) return ART.rain;
-    if (code >= 80 && code <= 82) return ART.rain;
-    return ART.cloud;
-  }
-
   function code(n) { return WMO[n] || ("code " + n); }
   function num(n, d) { return (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toFixed(d || 0); }
 
@@ -295,28 +222,21 @@
     });
   }
 
-  function pad(s, n) { s = String(s); while (s.length < n) s += " "; return s; }
-
-  function say(html) {
-    screen.innerHTML = html;
-    screen.scrollTop = 0;
-  }
-
   try {
     var n = parseInt(localStorage.getItem("teletype.visits") || "0", 10) + 1;
     localStorage.setItem("teletype.visits", String(n));
     counter.textContent = ("00000" + (41 + n)).slice(-6);
   } catch (e) {}
 
-  function bigNumber(text, cls) {
-    var rows = ["", "", "", "", ""];
-    for (var i = 0; i < text.length; i++) {
-      var g = DIGITS[text[i]] || DIGITS[" "];
-      for (var r = 0; r < 5; r++) rows[r] += g[r] + " ";
-    }
-    var out = "";
-    for (var k = 0; k < 5; k++) out += '<span class="' + (cls || "c-yellow") + '">' + rows[k] + "</span>\n";
-    return out;
+  /* pick the wallpaper from the sky: day / night, rain or not */
+  function wallpaper(isDay, wmo) {
+    var wet = (wmo >= 51 && wmo <= 67) || (wmo >= 71 && wmo <= 77) || (wmo >= 80 && wmo <= 86) || wmo >= 95;
+    if (isDay) return wet ? "assets/bg-rain.jpg" : "assets/bg-day.jpg";
+    return wet ? "assets/bg-night-rain.jpg" : "assets/bg-night.jpg";
+  }
+
+  function setWallpaper(path) {
+    document.body.style.backgroundImage = 'url("' + path + '")';
   }
 
   function render(place, w) {
@@ -328,60 +248,42 @@
       if (h.time[i].slice(0, 13) === nowIso) { start = i; break; }
     }
 
-    var name = place.name + (place.country_code ? " (" + place.country_code + ")" : "");
-    var art = artFor(cur.weather_code);
+    var isDay = cur.is_day === 1 || cur.is_day === true;
+    setWallpaper(wallpaper(isDay, cur.weather_code));
 
-    var html = "";
-    html += '<span class="c-cyan">' + esc(pad(name.toUpperCase(), 26)) + "</span>" +
-            '<span class="c-dim">' + esc(cur.time.replace("T", " ")) + "</span>\n";
-    html += '<span class="c-dim">' + "=".repeat(46) + "</span>\n";
+    var name = place.name + (place.admin1 && place.admin1 !== place.name ? ", " + place.admin1 : "") +
+               (place.country_code ? " (" + place.country_code + ")" : "");
 
-    // big temperature + ascii weather on the right
-    var tempRows = bigNumber(num(cur.temperature_2m, 0));
-    var tempLines = tempRows.split("\n");
-    for (var t = 0; t < 5; t++) {
-      var icon = art[t] || "";
-      html += tempLines[t] + '   <span class="c-white">' + esc(icon) + "</span>\n";
-    }
-    html += ' <span class="c-white">' + num(cur.temperature_2m, 0) + '°C</span>  <span class="c-grey">' + esc(code(cur.weather_code)) +
-            " · feels " + num(cur.apparent_temperature, 0) + "°</span>\n";
-    html += "\n";
+    var html = '<p class="place"><b>' + esc(name) + "</b> &middot; " + esc(cur.time.replace("T", " ")) +
+               " &middot; " + (isDay ? "day" : "night") + "</p>";
 
-    html += '<span class="c-dim">' + "  wind      " + "</span><span class=\"c-white\">" + pad(num(cur.wind_speed_10m, 0) + " km/h", 12) + "</span>" +
-            '<span class="c-dim">humidity  </span><span class="c-white">' + num(cur.relative_humidity_2m, 0) + "%</span>\n";
-    html += "\n";
+    html += '<div class="now"><span class="temp">' + num(cur.temperature_2m, 0) + '&deg;</span>' +
+            '<span class="cond">' + esc(code(cur.weather_code)) +
+            "<small>feels like " + num(cur.apparent_temperature, 0) + "&deg;C</small></span></div>";
 
-    // twelve hours, box drawn
-    html += '<span class="c-dim">┌─────────┬───────┬───────┐</span>\n';
-    html += '<span class="c-dim">│ </span><span class="c-cyan">' + pad("hour", 7) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' + pad("temp", 5) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' + pad("rain", 5) + '</span><span class="c-dim"> │</span>\n';
-    html += '<span class="c-dim">├─────────┼───────┼───────┤</span>\n';
+    html += '<div class="facts"><span>wind <b>' + num(cur.wind_speed_10m, 0) + ' km/h</b></span>' +
+            '<span>humidity <b>' + num(cur.relative_humidity_2m, 0) + '%</b></span></div>';
+
+    html += "<h2>next twelve hours</h2><div class=\"hours\">";
     for (var k = start; k < Math.min(start + 12, h.time.length); k++) {
-      var rain = (h.precipitation_probability && h.precipitation_probability[k] != null) ? h.precipitation_probability[k] + "%" : "-";
-      html += '<span class="c-dim">│ </span><span class="c-white">' + pad(h.time[k].slice(11, 16), 7) + '</span><span class="c-dim"> │ </span><span class="c-yellow">' +
-              pad(num(h.temperature_2m[k], 0) + "°", 5) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' + pad(rain, 5) + '</span><span class="c-dim"> │</span>\n';
+      var rain = (h.precipitation_probability && h.precipitation_probability[k] != null) ? h.precipitation_probability[k] + "%" : "&ndash;";
+      html += '<div><div class="h">' + h.time[k].slice(11, 16) + '</div><div class="t">' + num(h.temperature_2m[k], 0) +
+              '&deg;</div><div class="r">' + rain + "</div></div>";
     }
-    html += '<span class="c-dim">└─────────┴───────┴───────┘</span>\n';
-    html += "\n";
+    html += "</div>";
 
-    // three day outlook
-    html += '<span class="c-dim">┌───────────┬───────┬───────┬──────────────────┐</span>\n';
-    html += '<span class="c-dim">│ </span><span class="c-cyan">' + pad("day", 9) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' + pad("low", 5) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' + pad("high", 5) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' + pad("sky", 16) + '</span><span class="c-dim"> │</span>\n';
-    html += '<span class="c-dim">├───────────┼───────┼───────┼──────────────────┤</span>\n';
+    html += "<h2>three day outlook</h2><div class=\"days\">";
     for (var j = 0; j < d.time.length; j++) {
-      var label = j === 0 ? "TODAY" : new Date(d.time[j] + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" }).toUpperCase();
-      var sky = code(d.weather_code[j]);
-      if (sky.length > 16) sky = sky.slice(0, 13) + "...";
-      html += '<span class="c-dim">│ </span><span class="c-white">' + pad(label, 9) + '</span><span class="c-dim"> │ </span><span class="c-cyan">' +
-              pad(num(d.temperature_2m_min[j], 0) + "°", 5) + '</span><span class="c-dim"> │ </span><span class="c-yellow">' +
-              pad(num(d.temperature_2m_max[j], 0) + "°", 5) + '</span><span class="c-dim"> │ </span><span class="c-grey">' + pad(sky, 16) + '</span><span class="c-dim"> │</span>\n';
+      var label = j === 0 ? "today" : new Date(d.time[j] + "T12:00:00").toLocaleDateString(undefined, { weekday: "long" });
+      html += '<div><div class="d">' + label + '</div><div class="hi">' + num(d.temperature_2m_max[j], 0) +
+              '&deg;</div><div class="lo">low ' + num(d.temperature_2m_min[j], 0) + '&deg;</div>' +
+              '<div class="sky">' + esc(code(d.weather_code[j])) + "</div></div>";
     }
-    html += '<span class="c-dim">└───────────┴───────┴───────┴──────────────────┘</span>\n';
-    html += "\n";
-    html += '<span class="c-red">  ■ ■ ■  B U L L E T I N   E N D S  ■ ■ ■</span>\n';
+    html += "</div>";
 
-    say(html);
-    status.textContent = "-- BULLETIN --";
-    right.textContent = place.name.toLowerCase() + " · " + num(cur.temperature_2m, 0) + "°C · " + num(cur.wind_speed_10m, 0) + " km/h";
+    html += '<span class="stamp">bulletin ends</span>';
+
+    out.innerHTML = html;
   }
 
   function getJSON(url) {
@@ -391,19 +293,11 @@
     });
   }
 
-  function boot() {
-    say('<span class="c-cyan">  TELETYPE — MET BULLETIN SERVICE</span>\n' +
-        '<span class="c-dim">  (c) 1998 obsidianepoxy · data: open-meteo.com</span>\n\n' +
-        '<span class="c-green">  ready.</span> <span class="c-grey">type a city name and press enter.</span>\n' +
-        '<span class="c-dim">  try: kolkata, lisbon, osaka</span>\n');
-  }
-
   function run(city) {
     var q = city.trim();
-    if (!q) { say('<span class="c-red">  -!- type a city name first, please.</span>\n'); return; }
+    if (!q) { out.innerHTML = '<p class="err">type a city name first, please.</p>'; return; }
 
-    status.textContent = "-- INSERT --";
-    say('<span class="c-dim">  -!- contacting the met service for "' + esc(q) + '" ...</span>\n');
+    out.innerHTML = '<p class="place">contacting the weather service…</p>';
 
     getJSON("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=en&format=json")
       .then(function (geo) {
@@ -413,15 +307,14 @@
         var place = geo.results[0];
         var url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
           "&longitude=" + place.longitude +
-          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day" +
           "&hourly=temperature_2m,precipitation_probability" +
           "&daily=temperature_2m_max,temperature_2m_min,weather_code" +
           "&timezone=auto&forecast_days=3";
         return getJSON(url).then(function (w) { render(place, w); });
       })
       .catch(function (err) {
-        say('<span class="c-red">  -!- ' + esc(err && err.message ? err.message : "could not reach the weather service.") + "</span>\n");
-        status.textContent = "-- NORMAL --";
+        out.innerHTML = '<p class="err">' + esc(err && err.message ? err.message : "could not reach the weather service.") + "</p>";
       });
   }
 
@@ -431,12 +324,6 @@
     try { localStorage.setItem("teletype.city", v); } catch (err) {}
     run(v);
   });
-
-  document.addEventListener("click", function (e) {
-    if (String(window.getSelection()) === "") cityInput.focus();
-  });
-
-  boot();
 
   var last = "";
   try { last = localStorage.getItem("teletype.city") || ""; } catch (err) {}
