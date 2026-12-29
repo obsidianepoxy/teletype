@@ -128,9 +128,10 @@
   .err { color: #ff9a9a; }
 
   /* ---------- the buttons ---------- */
-  .buttons { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 18px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 14px; }
+  .buttons img { box-shadow: 0 3px 10px rgba(0,0,0,0.55); }
   .buttons a { line-height: 0; }
-  .buttons img { width: 88px; height: 31px; border-radius: 2px; image-rendering: pixelated; border: 1px solid rgba(255,255,255,0.25); }
+  .buttons img { width: 88px; height: 31px; border-radius: 2px; image-rendering: pixelated; border: 1px solid rgba(255,255,255,0.35); }
 
   .counter { font-family: "IBM VGA 8x16", "Courier New", monospace; background: #000; color: #55ff55; padding: 3px 7px; border-radius: 3px; font-size: 14px; letter-spacing: 2px; }
   footer { margin-top: 16px; text-align: center; font-size: 0.78rem; color: #aab6c8; line-height: 1.7; }
@@ -149,6 +150,17 @@
 <div class="ticker"><span>★ LIVE FROM OPEN-METEO ★ no key, no account, no ads ★ type a city and press enter ★ the wallpaper changes with the sky ★ night, day, rain, whatever it is out there ★</span></div>
 
 <div class="wrap">
+  <div class="buttons">
+    <a href="https://github.com/transicle/88x31" title="green terminal"><img src="assets/badges/a1.gif" alt="green terminal" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="sodarain"><img src="assets/badges/a2.gif" alt="sodarain" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="three pixel animals"><img src="assets/badges/a3.gif" alt="three pixel animals" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="viewed with C418"><img src="assets/badges/a4.gif" alt="viewed with C418" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="wireless"><img src="assets/badges/a5.gif" alt="wireless" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="franklin"><img src="assets/badges/a6.gif" alt="franklin" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="conterworld"><img src="assets/badges/a7.gif" alt="conterworld" width="88" height="31"></a>
+    <a href="https://github.com/transicle/88x31" title="cheap cope"><img src="assets/badges/a8.gif" alt="cheap cope" width="88" height="31"></a>
+  </div>
+
   <div class="glass">
 
     <header>
@@ -173,13 +185,6 @@
       <p class="place">waiting for a city…</p>
     </div>
 
-    <div class="buttons">
-      <a href="https://open-meteo.com/" title="open-meteo — the data"><img src="assets/badges/openmeteo.gif" alt="open-meteo" width="88" height="31"></a>
-      <a href="https://neocities.org/" title="neocities"><img src="assets/badges/neocities.gif" alt="neocities" width="88" height="31"></a>
-      <a href="https://commons.wikimedia.org/" title="wikimedia commons — the photographs"><img src="assets/badges/wikimedia.gif" alt="wikimedia" width="88" height="31"></a>
-      <a href="https://obsidianepoxy.github.io/dig/" title="the dns lookup"><img src="assets/badges/webring.gif" alt="webring" width="88" height="31"></a>
-      <a href="https://obsidianepoxy.github.io/" title="home"><img src="assets/badges/view1024.gif" alt="1024 x 768" width="88" height="31"></a>
-    </div>
 
     <footer>
       <span class="pix">you are visitor</span> <span class="counter" id="counter">000042</span>
@@ -191,6 +196,7 @@
       <a href="https://commons.wikimedia.org/wiki/File:A_rainy_night_in_Cambridge,_the_21.55hrs_to_London_King%27s_Cross_awaits_passengers._-_panoramio.jpg">Cambridge rainy night</a> (CC BY 3.0)
     </footer>
   </div>
+
 </div>
 
 <script>
